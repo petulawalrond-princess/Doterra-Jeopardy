@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>doTERRA Jeopardy Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 20px;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-gap: 10px;
+      max-width: 900px;
+      margin: 20px auto;
+    }
+    .cell {
+      background: #3e7cb1;
+      color: white;
+      padding: 20px;
+      font-size: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .cell.used {
+      background: #555;
+      cursor: default;
+    }
+    #modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    #modalContent {
+      background: #222;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 500px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #3e7cb1;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>doTERRA Essential Oils Jeopardy</h1>
+  <div class="board" id="board"></div>
+
+  <div id="modal">
+    <div id="modalContent">
+      <div id="question"></div>
+      <div id="answer" style="margin-top:10px; font-style:italic;"></div>
+      <button onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const categories = [
+      "Peppermint Power",
+      "Lovely Lavender",
+      "Lemon Life",
+      "Frankincense Facts",
+      "Blends & Balance"
+    ];
+
+    const qa = {
+      "Peppermint Power": [
+        ["This invigorating oil is commonly used to promote clear breathing.", "What is Peppermint?"],
+        ["Peppermint essential oil can help ease this type of discomfort when applied to the temples.", "What are headaches?"],
+        ["Peppermint is often used before workouts for this kind of boost.", "What is an energy boost?"],
+        ["Peppermint can be added to this beverage to support digestion.", "What is water?"],
+        ["True or False: Peppermint oil can help repel bugs.", "What is True?"]
+      ],
+      "Lovely Lavender": [
+        ["This calming oil is best known for supporting sleep and relaxation.", "What is Lavender?"],
+        ["Lavender is often used to soothe this type of skin irritation.", "What are burns or sunburns?"],
+        ["You can apply Lavender oil to this body part to help promote rest before bedtime.", "What are the bottoms of the feet?"],
+        ["Lavender blends well with this citrus oil for a calming and uplifting scent.", "What is Wild Orange?"],
+        ["Lavender can help reduce the appearance of this on healing skin.", "What are scars?"]
+      ],
+      "Lemon Life": [
+        ["This yellow citrus oil is known for its cleansing and detoxifying properties.", "What is Lemon?"],
+        ["Lemon essential oil is frequently used in DIY cleaners because it cuts through this.", "What is grease?"],
+        ["Adding Lemon oil to your water can support this body system.", "What is the digestive system?"],
+        ["Lemon oil is also known to elevate this.", "What is mood?"],
+        ["True or False: Lemon oil should be used before going out in direct sunlight.", "What is False?"]
+      ],
+      "Frankincense Facts": [
+        ["This oil is often called the 'King of Oils.'", "What is Frankincense?"],
+        ["Frankincense is widely known for supporting this system of the body.", "What is the immune system?"],
+        ["This oil is commonly used in meditation and spiritual practices.", "What is Frankincense?"],
+        ["Frankincense can be combined with Lavender to help reduce the appearance of this on skin.", "What are wrinkles or fine lines?"],
+        ["Frankincense supports healthy function of these three systems: immune, nervous, and ___?", "What is the respiratory system?"]
+      ],
+      "Blends & Balance": [
+        ["This grounding blend is often used to promote calm and reduce stress.", "What is Balance?"],
+        ["This blend is designed to help calm the mind and body during anxious moments.", "What is Adaptiv?"],
+        ["This oil, derived from a tree resin, works with the body's endocannabinoid system.", "What is Copaiba?"],
+        ["This citrus oil is known for boosting mood and energizing the mind.", "What is Wild Orange?"],
+        ["This oil, also called Melaleuca, is well-known for cleansing and purifying.", "What is Tea Tree?"]
+      ]
+    };
+
+    const board = document.getElementById('board');
+    categories.forEach((cat, i) => {
+      for (let j = 0; j < 5; j++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        cell.textContent = `$${(j + 1) * 100}`;
+        cell.onclick = () => showQA(cat, j, cell);
+        board.appendChild(cell);
+      }
+    });
+
+    function showQA(cat, idx, cell) {
+      if (cell.classList.contains('used')) return;
+      document.getElementById('question').textContent = qa[cat][idx][0];
+      document.getElementById('answer').textContent = qa[cat][idx][1];
+      document.getElementById('modal').style.display = 'flex';
+      cell.classList.add('used');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
